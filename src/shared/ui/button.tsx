@@ -4,27 +4,30 @@ import { Slot } from "radix-ui";
 import type { ComponentProps } from "react";
 import { cn } from "@/shared/lib/cn";
 
+/**
+ * The prompt's pill: "primary" is filled with the field's quiet warm interior inside a cream edge,
+ * "secondary" is the edge alone.
+ */
 const buttonVariants = cva(
-  "inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap transition-colors disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-3.5 [&_svg]:shrink-0",
+  "inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full font-display font-medium tracking-[0.02em] whitespace-nowrap transition-colors hover:opacity-100 disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-3.5 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
-        primary: "border border-ink bg-ink font-medium text-bg hover:opacity-90",
-        secondary: "border border-rule2 bg-transparent text-ink hover:bg-hover",
-        danger: "border border-rule2 bg-transparent text-bad hover:bg-hover",
-        destructive: "border border-bad bg-bad font-medium text-bg hover:opacity-90",
-        ghost: "border border-transparent text-muted hover:text-ink",
-        link: "h-auto border-0 p-0 text-acc-ink hover:opacity-75",
+        primary: "border-[1.5px] border-ink bg-pill text-pill-ink hover:bg-pill-hover",
+        secondary:
+          "border-[1.5px] border-ink/50 bg-transparent text-ink hover:border-ink hover:bg-hover",
+        ghost: "border-[1.5px] border-transparent text-muted hover:text-ink",
+        link: "h-auto rounded-none border-0 p-0 font-sans font-normal tracking-normal text-acc-ink hover:opacity-75",
       },
       size: {
-        sm: "px-2.5 py-[5px] text-12",
-        md: "px-3 py-1.5 text-13",
-        lg: "h-[34px] px-4 text-13",
-        xl: "h-10 px-[18px] text-13",
-        icon: "size-7 text-13",
+        sm: "h-[34px] px-4 text-13",
+        md: "h-[38px] px-5 text-14",
+        lg: "h-[42px] px-6 text-15",
+        xl: "h-11 px-7 text-15",
+        icon: "size-[38px]",
       },
     },
-    compoundVariants: [{ variant: "link", className: "px-0 py-0" }],
+    compoundVariants: [{ variant: "link", className: "h-auto px-0 py-0" }],
     defaultVariants: { variant: "secondary", size: "md" },
   },
 );

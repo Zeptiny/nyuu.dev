@@ -27,7 +27,6 @@
     "body": "I’m Nyuu, a computer science student passionate about learning new things every day. I run managed hosting and set up Linux, Docker and Kubernetes infrastructure.",
     "seeServices": "See services",
     "contact": "Get in touch",
-    "personaAlt": "Nyuu, a cat-eared character in a black hat, tipping it with a wink",
     "now": {
       "label": "Now",
       "studying": "Studying",
@@ -214,14 +213,6 @@
       "monitoring": "Monitoring & logging",
       "automation": "Automation"
     },
-    "columns": {
-      "title": "Title",
-      "category": "Category",
-      "duration": "Duration",
-      "year": "Year",
-      "status": "Status",
-      "certificate": "Certificate"
-    },
     "status": {
       "ongoing": "Ongoing",
       "completed": "Completed"
@@ -292,7 +283,6 @@
     "discord": "Discord",
     "send": "Send",
     "open": "Open",
-    "personaAlt": "Nyuu sitting on the edge of the contact panel, winking with a peace sign",
     "form": {
       "name": "Name",
       "email": "Email",
@@ -301,6 +291,7 @@
       "message": "Message",
       "messagePlaceholder": "Your message here…",
       "submit": "Send message",
+      "prompt": "Please enter a message for nyuu.dev",
       "sent": "Your message has been sent. I’ll get back to you as soon as possible.",
       "errors": {
         "invalid": "Check the fields and try again.",

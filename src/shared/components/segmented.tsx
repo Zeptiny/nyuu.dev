@@ -1,20 +1,18 @@
 import type { ReactNode } from "react";
+import { TinyEars } from "@/shared/components/ears";
 import { cn } from "@/shared/lib/cn";
 
 type Option<Value extends string> = { value: Value; label: ReactNode };
 
 /**
- * Mutually exclusive options in one bordered strip; the chosen one is filled with ink. Used for
- * chart metrics, groupings, ranges, and tabs.
+ * Mutually exclusive views as a row of names, like the SDDM users screen: the chosen one in cream
+ * under a tiny pair of ears, the others quiet.
  */
 export function Segmented<Value extends string>({
   value,
   options,
   onChange,
   label,
-  size = "md",
-  dividerBefore,
-  quiet = false,
   className,
 }: {
   value: Value;
@@ -22,16 +20,14 @@ export function Segmented<Value extends string>({
   onChange: (value: Value) => void;
   /** Accessible name for the group. */
   label: string;
-  /** "sm" for controls beside a chart title, "md" beside a section title. */
-  size?: "sm" | "md";
-  /** Sets one option apart with a rule before it ("Custom" after preset ranges). */
-  dividerBefore?: Value;
-  /** Unchosen options in the muted color, for filters rather than views. */
-  quiet?: boolean;
   className?: string;
 }) {
   return (
-    <div role="radiogroup" aria-label={label} className={cn("flex border border-rule2", className)}>
+    <div
+      role="radiogroup"
+      aria-label={label}
+      className={cn("flex flex-wrap gap-x-[clamp(20px,4vw,44px)]", className)}
+    >
       {options.map((option) => {
         const on = option.value === value;
         return (
@@ -42,14 +38,11 @@ export function Segmented<Value extends string>({
             aria-checked={on}
             onClick={() => onChange(option.value)}
             className={cn(
-              "cursor-pointer border-0 whitespace-nowrap",
-              size === "sm" ? "px-[11px] py-1 text-12" : "px-3 py-[5px] text-13",
-              on
-                ? "bg-ink text-bg"
-                : cn("bg-transparent hover:bg-hover", quiet ? "text-muted" : "text-ink"),
-              option.value === dividerBefore && "border-l border-rule2",
+              "perk-pick cursor-pointer border-0 bg-transparent px-0.5 pt-3.5 pb-3 font-display text-[clamp(16px,2vw,19px)] whitespace-nowrap transition-colors",
+              on ? "text-ink" : "text-faint hover:text-muted",
             )}
           >
+            <TinyEars />
             {option.label}
           </button>
         );

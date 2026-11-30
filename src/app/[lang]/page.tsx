@@ -28,7 +28,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
   return (
     <div className="min-h-dvh">
       <SiteHeader language={lang} t={t} />
-      <main className="mx-auto flex max-w-[1280px] flex-col gap-[72px] px-4 pt-14 pb-16 sm:px-10 sm:pt-[72px]">
+      <main className="mx-auto flex max-w-[1120px] flex-col gap-[clamp(96px,11vw,144px)] px-4 sm:px-10">
         <Hero t={t} />
         <Services t={t} />
         <Projects language={lang} t={t} />

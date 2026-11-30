@@ -3,7 +3,7 @@ import type { Dictionary } from "@/i18n/dictionaries";
 
 type Category = keyof Dictionary["stack"]["categories"];
 
-/** The tools, by category. Their marks and colors are in TOOLS. */
+/** The tools, by category. */
 export const STACK: readonly { category: Category; items: readonly ToolName[] }[] = [
   { category: "languages", items: ["Python", "C++", "C", "Bash", "Java"] },
   { category: "cloud", items: ["Hetzner", "Scaleway", "Oracle", "DigitalOcean", "AWS"] },

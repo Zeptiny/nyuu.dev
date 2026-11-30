@@ -1,18 +1,18 @@
-import type { CSSProperties, ReactNode } from "react";
+import type { ReactNode } from "react";
+import { Wordmark } from "@/shared/components/brand";
 import { cn } from "@/shared/lib/cn";
 
-/** The mono, spaced-out label above a title: "SITE RELIABILITY ENGINEER · TECHNOLOGY ENTHUSIAST". */
+/**
+ * The line of text under a title, as Plymouth's prompt sits under the field: "Site reliability
+ * engineer · Technology enthusiast".
+ */
 export function Eyebrow({ className, children }: { className?: string; children: ReactNode }) {
-  return (
-    <div className={cn("font-mono text-11 tracking-eyebrow text-muted uppercase", className)}>
-      {children}
-    </div>
-  );
+  return <p className={cn("m-0 text-16 text-muted", className)}>{children}</p>;
 }
 
 /**
- * A block of the page under an ink rule, with its title and an optional note beside it. `id` is the
- * in-page anchor the header links to.
+ * A block of the page hung from one flat line, its title under the lit part (.perk-head in
+ * styles.css) and an optional note beneath. `id` is the in-page anchor the header links to.
  */
 export function PageSection({
   id,
@@ -21,7 +21,7 @@ export function PageSection({
   children,
 }: {
   id: string;
-  title: ReactNode;
+  title: string;
   note?: ReactNode;
   children: ReactNode;
 }) {
@@ -30,20 +30,23 @@ export function PageSection({
     <section
       id={id}
       aria-labelledby={headingId}
-      className="flex min-w-0 scroll-mt-6 flex-col gap-6 border-t border-ink pt-6"
+      className="flex min-w-0 scroll-mt-32 flex-col gap-[clamp(32px,4.5vw,52px)]"
     >
-      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-        <h2 id={headingId} className="m-0 text-28 font-normal tracking-num">
-          {title}
+      <div className="perk-head flex flex-col gap-2.5">
+        <h2
+          id={headingId}
+          className="m-0 font-display text-[clamp(30px,4vw,42px)] leading-[1.15] font-normal tracking-[0.03em] text-balance"
+        >
+          <Wordmark text={title} />
         </h2>
-        {note && <div className="max-w-[560px] text-13 leading-[1.5] text-muted">{note}</div>}
+        {note && <div className="max-w-[560px] text-15 leading-[1.5] text-muted">{note}</div>}
       </div>
       {children}
     </section>
   );
 }
 
-/** Panel paper under a heavy ink rule: what sits beside the page's main text. */
+/** A box in a rounded hairline, for what sits beside the page's main text. */
 export function Panel({
   label,
   className,
@@ -57,7 +60,10 @@ export function Panel({
   return (
     <aside
       aria-label={label}
-      className={cn("flex min-w-0 flex-col gap-4 border-t-2 border-ink bg-panel p-5", className)}
+      className={cn(
+        "flex min-w-0 flex-col gap-4 rounded-[20px] border-[1.5px] border-rule p-5",
+        className,
+      )}
     >
       {children}
     </aside>
@@ -72,12 +78,15 @@ type DetailItem = { label: ReactNode; value: ReactNode; mono?: boolean };
  */
 export function KeyValues({ items, className }: { items: DetailItem[]; className?: string }) {
   return (
-    <dl className={cn("m-0 grid grid-cols-[auto_1fr] gap-x-3.5 gap-y-1.5 text-13", className)}>
+    <dl className={cn("m-0 grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-14", className)}>
       {items.map((item, index) => (
         <div key={index} className="contents">
           <dt className="text-muted">{item.label}</dt>
           <dd
-            className={cn("m-0 min-w-0 text-right break-words", item.mono !== false && "font-mono")}
+            className={cn(
+              "m-0 min-w-0 text-right break-words",
+              item.mono !== false && "font-mono text-13",
+            )}
           >
             {item.value ?? <span className="text-faint">—</span>}
           </dd>
@@ -87,25 +96,18 @@ export function KeyValues({ items, className }: { items: DetailItem[]; className
   );
 }
 
-/** A name in a hairline box, for tags and tools: the static form of a mono chip. */
-export function Tag({
-  className,
-  style,
-  children,
-}: {
-  className?: string;
-  style?: CSSProperties;
-  children: ReactNode;
-}) {
+/** Names in a quiet mono row split by dots, as the splash sets its bullets: tools, tags. */
+export function DotList({ items, className }: { items: readonly string[]; className?: string }) {
   return (
-    <span
-      style={style}
+    <ul
       className={cn(
-        "inline-flex items-center gap-[7px] border border-rule2 px-2.5 py-[5px] font-mono text-12 whitespace-nowrap",
+        "m-0 flex list-none flex-wrap p-0 font-mono text-12 text-muted [&>li:not(:last-child)]:after:mx-[0.6em] [&>li:not(:last-child)]:after:text-faint [&>li:not(:last-child)]:after:content-['·']",
         className,
       )}
     >
-      {children}
-    </span>
+      {items.map((item) => (
+        <li key={item}>{item}</li>
+      ))}
+    </ul>
   );
 }

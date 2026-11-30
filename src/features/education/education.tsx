@@ -70,7 +70,6 @@ export function EducationSection({ language, t }: { language: Language; t: Dicti
         labels={{
           kinds: t.education.kinds,
           categories: { label: t.education.categories.label, all: t.education.categories.all },
-          columns: t.education.columns,
           status: t.education.status,
           download: t.education.download,
           empty: t.education.empty,

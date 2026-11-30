@@ -3,9 +3,8 @@ import { type Project, PROJECTS } from "@/content/projects";
 import { type Dictionary, fill } from "@/i18n/dictionaries";
 import { localePath, type Language } from "@/i18n/languages";
 import { ExternalLink } from "@/shared/components/external-link";
-import { Eyebrow, KeyValues, PageSection, Panel } from "@/shared/components/page";
+import { DotList, Eyebrow, KeyValues, PageSection, Panel } from "@/shared/components/page";
 import { Button } from "@/shared/ui/button";
-import { ToolTag } from "@/features/home/tool-tag";
 import { ProjectCard } from "@/features/projects/project-card";
 import { StatusBadge } from "@/features/projects/status-badge";
 
@@ -43,26 +42,26 @@ export function ProjectPage({
       <section aria-labelledby="project-title" className="flex flex-col gap-10">
         <a
           href={`${localePath(language)}#projects`}
-          className="inline-flex w-fit items-center gap-1.5 py-1 text-13 text-muted transition-colors hover:text-ink hover:opacity-100"
+          className="inline-flex w-fit items-center gap-1.5 py-1 text-14 text-muted transition-colors hover:text-ink hover:opacity-100"
         >
-          <ArrowLeft aria-hidden className="size-3.5" />
+          <ArrowLeft aria-hidden strokeWidth={1.5} className="size-4" />
           {labels.back}
         </a>
         <div className="flex flex-wrap items-end gap-x-12 gap-y-10">
-          <div className="flex min-w-0 flex-[1_1_520px] flex-col gap-[22px]">
+          <div className="flex min-w-0 flex-[1_1_520px] flex-col gap-5">
             <Eyebrow>{text.eyebrow}</Eyebrow>
             <h1
               id="project-title"
-              className="m-0 text-[42px] leading-[1.02] font-normal tracking-big sm:text-64 lg:text-68"
+              className="m-0 font-display text-[clamp(44px,7vw,68px)] leading-[1.05] font-normal tracking-[0.02em]"
             >
               {project.name}
             </h1>
-            <p className="m-0 max-w-[620px] text-17 leading-[1.5] text-pretty text-muted">
+            <p className="m-0 max-w-[620px] text-17 leading-[1.6] text-pretty text-muted">
               {text.lead}
             </p>
-            <div className="flex flex-wrap gap-2.5 pt-1.5">
+            <div className="flex flex-wrap gap-3 pt-2">
               {project.site && (
-                <Button asChild variant="primary" size="xl" className="h-11 px-5">
+                <Button asChild variant="primary" size="xl">
                   <a href={project.site} target="_blank" rel="noopener noreferrer">
                     {fill(labels.visit, { site: host(project.site) })}
                     <ArrowUpRight aria-hidden />
@@ -70,12 +69,7 @@ export function ProjectPage({
                 </Button>
               )}
               {project.github && (
-                <Button
-                  asChild
-                  variant={project.site ? "secondary" : "primary"}
-                  size="xl"
-                  className="h-11 px-5"
-                >
+                <Button asChild variant={project.site ? "secondary" : "primary"} size="xl">
                   <a href={project.github} target="_blank" rel="noopener noreferrer">
                     {t.projects.github}
                     <ArrowUpRight aria-hidden />
@@ -85,7 +79,7 @@ export function ProjectPage({
             </div>
           </div>
           <Panel label={labels.summary} className="flex-[1_1_320px]">
-            <span className="text-15 font-medium">{labels.summary}</span>
+            <span className="font-display text-17">{labels.summary}</span>
             <KeyValues
               items={[
                 {
@@ -117,29 +111,23 @@ export function ProjectPage({
                   : []),
               ]}
             />
-            <ul className="m-0 flex list-none flex-wrap gap-1.5 border-t border-rule p-0 pt-4">
-              {project.tags.map((tag) => (
-                <li key={tag}>
-                  <ToolTag name={tag} withMark className="px-2 py-[3px] text-11" />
-                </li>
-              ))}
-            </ul>
+            <DotList items={project.tags} className="border-t-[1.5px] border-rule pt-4" />
           </Panel>
         </div>
         {lead && shot(lead, true)}
       </section>
 
       <PageSection id="features" title={labels.features} note={text.featuresNote}>
-        <div className="grid grid-cols-1 gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
-          {Object.entries(text.features).map(([id, feature], index) => (
-            <article key={id} className="flex min-w-0 flex-col gap-2.5 border-t border-rule pt-4">
-              <div className="flex items-baseline gap-3">
-                <span className="font-mono text-12 text-acc-ink">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <h3 className="m-0 text-16 font-medium">{feature.title}</h3>
-              </div>
-              <p className="m-0 text-13 leading-[1.6] text-pretty text-muted">{feature.text}</p>
+        <div className="grid grid-cols-1 gap-x-10 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
+          {Object.entries(text.features).map(([id, feature]) => (
+            <article
+              key={id}
+              className="flex min-w-0 flex-col gap-2.5 border-t-[1.5px] border-rule pt-5"
+            >
+              <h3 className="m-0 font-display text-18 font-normal tracking-[0.01em]">
+                {feature.title}
+              </h3>
+              <p className="m-0 text-14 leading-[1.65] text-pretty text-faint">{feature.text}</p>
             </article>
           ))}
         </div>
@@ -147,7 +135,7 @@ export function ProjectPage({
 
       {gallery.length > 0 && (
         <PageSection id="screenshots" title={labels.screenshots} note={labels.screenshotsNote}>
-          <div className="grid grid-cols-1 gap-x-6 gap-y-8 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-x-7 gap-y-9 md:grid-cols-2">
             {gallery.map((name) => shot(name))}
           </div>
         </PageSection>
@@ -156,7 +144,7 @@ export function ProjectPage({
       <PageSection id="built" title={labels.built}>
         <div className="grid grid-cols-1 gap-x-10 gap-y-4 md:grid-cols-2">
           {text.built.map((paragraph) => (
-            <p key={paragraph} className="m-0 text-15 leading-[1.6] text-pretty">
+            <p key={paragraph} className="m-0 text-15 leading-[1.7] text-pretty text-muted">
               {paragraph}
             </p>
           ))}
@@ -165,7 +153,7 @@ export function ProjectPage({
 
       {others.length > 0 && (
         <PageSection id="other" title={labels.other}>
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-x-12 gap-y-14 md:grid-cols-2">
             {others.map((other) => (
               <ProjectCard key={other.id} project={other} language={language} t={t} />
             ))}
@@ -199,8 +187,8 @@ function Screenshot({
 }) {
   const captionId = `${id}-caption`;
   return (
-    <figure className="group m-0 flex min-w-0 flex-col gap-2.5">
-      <div className="aspect-[16/10] overflow-hidden border border-rule bg-panel transition-colors group-hover:border-acc">
+    <figure className="group m-0 flex min-w-0 flex-col gap-3">
+      <div className="aspect-[16/10] overflow-hidden rounded-[14px] border-[1.5px] border-rule bg-track transition-colors group-hover:border-rule2">
         {(["light", "dark"] as const).map((theme) => (
           <a
             key={theme}
@@ -217,12 +205,12 @@ function Screenshot({
               height={900}
               loading={eager ? "eager" : "lazy"}
               decoding="async"
-              className="size-full object-cover object-top-left"
+              className="perk-shot size-full object-cover object-top-left"
             />
           </a>
         ))}
       </div>
-      <figcaption id={captionId} className="text-13 leading-[1.5] text-pretty text-muted">
+      <figcaption id={captionId} className="text-14 leading-[1.5] text-pretty text-faint">
         {caption}
       </figcaption>
     </figure>

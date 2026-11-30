@@ -1,27 +1,27 @@
 import type { Dictionary } from "@/i18n/dictionaries";
 import { localePath, type Language } from "@/i18n/languages";
+import { BootLine } from "@/shared/components/boot-line";
 import { Brand } from "@/shared/components/brand";
 import { LanguageSelect } from "@/shared/components/language-select";
+import { PerkMark } from "@/shared/components/perk-mark";
 import { ThemeToggle } from "@/shared/components/theme-toggle";
-import { cn } from "@/shared/lib/cn";
-import { Button } from "@/shared/ui/button";
-
-/** A section link: muted until the pointer is on it, then in ink over an accent underline. */
-const LINK =
-  "py-3 transition-colors decoration-acc decoration-2 underline-offset-[6px] hover:text-ink hover:underline hover:opacity-100";
+import { NavLinks } from "@/features/layout/nav-links";
 
 /**
- * The wordmark home, the home page's sections, and the language, theme and the way to get in touch.
- * Below lg the sections take a row of their own, so every link stays in view without scrolling.
+ * The wordmark home under the Perk mark, the home page's sections, and the language and theme, over
+ * the line that lights as the page scrolls. Below lg the sections take a row of their own.
  * `path` is the page within a language ("" for the home page); the language menu stays on it.
+ * `current` is the section a page belongs to, when it isn't the home page.
  */
 export function SiteHeader({
   language,
   path = "",
+  current,
   t,
 }: {
   language: Language;
   path?: string;
+  current?: string;
   t: Dictionary;
 }) {
   // The home page's address before each anchor, so the links work from a project's page too; on
@@ -32,33 +32,31 @@ export function SiteHeader({
     { id: "projects", label: t.nav.projects },
     { id: "stack", label: t.nav.stack },
     { id: "education", label: t.nav.education },
-  ];
+    { id: "contact", label: t.nav.contact },
+  ].map((section) => ({ ...section, href: `${home}#${section.id}` }));
   return (
-    <header className="flex flex-wrap items-center gap-x-8 gap-y-1 border-b border-rule px-4 py-3 sm:px-10">
-      <a href={home} aria-label={t.nav.home}>
-        <Brand />
-      </a>
-      <nav
-        aria-label={t.nav.label}
-        className="flex flex-wrap gap-x-4 text-14 text-muted max-lg:order-last max-lg:w-full sm:gap-x-[22px]"
-      >
-        {sections.map((section) => (
-          <a key={section.id} href={`${home}#${section.id}`} className={LINK}>
-            {section.label}
-          </a>
-        ))}
-        {/* On a phone the button doesn't fit beside the menus, so the way in joins the sections. */}
-        <a href={`${home}#contact`} className={cn(LINK, "sm:hidden")}>
-          {t.nav.contact}
+    <header className="sticky top-0 z-30 bg-bg transition-colors duration-900">
+      <div className="mx-auto flex max-w-[1120px] flex-wrap items-center gap-x-8 px-4 pt-2 sm:px-10">
+        <a
+          href={home}
+          aria-label={t.nav.home}
+          className="flex flex-col items-center gap-[3px] rounded-lg py-1.5 hover:opacity-100"
+        >
+          <PerkMark variant="nav" rest={7} className="h-5 w-[132px]" />
+          <Brand />
         </a>
-      </nav>
-      <div className="ml-auto flex items-center gap-2">
-        <LanguageSelect current={language} path={path} label={t.language.label} />
-        <ThemeToggle labels={t.theme} />
-        <Button asChild variant="primary" size="lg" className="max-sm:hidden">
-          <a href={`${home}#contact`}>{t.nav.contact}</a>
-        </Button>
+        <NavLinks
+          links={sections}
+          label={t.nav.label}
+          current={current}
+          className="max-lg:order-last max-lg:-mx-1 max-lg:w-[calc(100%+8px)] max-lg:px-1 lg:flex-1"
+        />
+        <div className="ml-auto flex items-center gap-1">
+          <LanguageSelect current={language} path={path} label={t.language.label} />
+          <ThemeToggle labels={t.theme} />
+        </div>
       </div>
+      <BootLine />
     </header>
   );
 }

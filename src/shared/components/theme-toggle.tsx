@@ -1,24 +1,24 @@
 "use client";
 
+import { Moon, Sun, SunMoon } from "lucide-react";
 import { MODES, setMode, useTheme, type Mode } from "@/shared/lib/theme";
 
-/** Steps through system, light and dark; the dot is filled while the page is dark. */
+const ICON = { system: SunMoon, light: Sun, dark: Moon } satisfies Record<Mode, unknown>;
+
+/** Steps through system, light and dark; the icon shows the mode in use. */
 export function ThemeToggle({ labels }: { labels: Record<Mode, string> & { switchTo: string } }) {
-  const { mode, resolved } = useTheme();
+  const { mode } = useTheme();
   const next = MODES[(MODES.indexOf(mode) + 1) % MODES.length] ?? "system";
+  const Icon = ICON[mode];
   return (
     <button
       type="button"
       onClick={() => setMode(next)}
       aria-label={labels.switchTo.replace("{mode}", labels[next])}
-      className="flex cursor-pointer items-center gap-1.5 border border-rule2 bg-transparent px-2.5 py-[5px] text-12 text-ink"
+      title={labels[mode]}
+      className="inline-flex size-[38px] cursor-pointer items-center justify-center rounded-full border-0 bg-transparent text-faint transition-colors hover:bg-hover hover:text-ink"
     >
-      <span
-        aria-hidden
-        className="size-[9px] rounded-full border-[1.5px] border-ink"
-        style={{ background: resolved === "light" ? "transparent" : "var(--ink)" }}
-      />
-      {labels[mode]}
+      <Icon aria-hidden strokeWidth={1.5} className="size-5" />
     </button>
   );
 }
