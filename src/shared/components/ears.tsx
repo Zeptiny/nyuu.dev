@@ -19,7 +19,8 @@ export function TinyEars() {
 
 /**
  * The ears that rise out of a .perk-edge card's top edge under the pointer. The paper behind the
- * head hides the edge between its brows, so the edge runs into the head as the splash's line does.
+ * head hides the edge between its brows, so the edge runs into the head as the splash's line does;
+ * it reaches a pixel or two above and below the edge, so a rounded edge can't show through.
  */
 export function EdgeEars() {
   return (
@@ -29,7 +30,7 @@ export function EdgeEars() {
       focusable="false"
       className="perk-edge-ears overflow-visible"
     >
-      <rect x={-64} y={-1.6} width={128} height={7} />
+      <rect x={-64} y={-5} width={128} height={12} />
       <path d={HEAD_PATH} />
     </svg>
   );

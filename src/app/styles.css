@@ -260,10 +260,14 @@
     transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
   }
 
+  /*
+   * The head's brow ends (y = 1 in the view box, 12.42px down the 13px-tall drawing) sit on the
+   * middle of the edge, which runs from -1.5px to 0.
+   */
   .perk-edge > .perk-edge-ears {
     position: absolute;
     left: 50%;
-    top: -13.4px;
+    top: -13.17px;
     width: 40px;
     height: 13px;
     translate: -50% 5px;
@@ -273,7 +277,12 @@
       translate 0.45s cubic-bezier(0.3, 1.6, 0.5, 1);
   }
 
-  /* The head's brows meet the edge, so the edge doesn't run on under the head. */
+  /* As thick as the edge it rises out of. */
+  .perk-edge-ears path {
+    stroke-width: 1.5px;
+  }
+
+  /* The paper behind the head: the edge doesn't run on under it. */
   .perk-edge-ears rect {
     fill: var(--bg);
     transition: fill 0.9s;
