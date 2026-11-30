@@ -2,8 +2,10 @@
 
 The personal site: services, projects, the tech stack, education, and a contact form, plus a page
 per project. Every page comes in each language (English at `/`, Portuguese at `/pt`, Catalan at
-`/ca`), rendered at build time and served from a Cloudflare Worker. It uses the **Ledger** design of the Whiskers dashboard
-(`inference_frontend`): the same tokens, type scale, and primitives.
+`/ca`), rendered at build time and served from a Cloudflare Worker. It uses the **Ears Perk** design
+of the Nyuu Labs boot splash, login screen and desktop (`nyuu-labs-splash`): pure black (or cream
+paper in the light theme), one cream line that rises into a pair of cat ears, the Comfortaa wordmark,
+and the passphrase prompt's pill.
 
 ## Running locally
 
@@ -21,15 +23,16 @@ OpenNext and runs it in workerd, as production does.
 ```text
 src/
   app/          the [lang] layout, the home page and projects/[project], the contact route,
-                sitemap, robots, the 404, styles.css (the Ledger tokens) and the boot script
+                sitemap, robots, the 404, styles.css (the Perk tokens) and the boot script
   content/      what the page lists: services, projects, stack, education, contact details,
-                and the brand marks (Simple Icons)
+                and the GitHub and Discord marks (Simple Icons)
   locales/      every text, one file per language; en.json is the shape the others must match
   i18n/         the languages, their addresses, each page's metadata, and filling templates
   features/     the home page's sections, the project page and card (projects/); contact/ and
                 education/ hold the interactive parts
-  shared/       ui/ primitives and components/ ported from inference_frontend, lib/ (cn, theme)
-public/         persona drawings, service and project screenshots (one per theme), certificates
+  shared/       ui/ primitives, components/ (the Perk mark and ears among them), lib/ (cn, theme,
+                and perk.ts, the mark's geometry and motion)
+public/         service and project screenshots (one per theme), certificates
 ```
 
 - **Adding a course, project, or tool:** add it to `src/content/`, and its text under the same id in
@@ -42,8 +45,14 @@ public/         persona drawings, service and project screenshots (one per theme
 - **Text people read** is never written in a component; it comes from the locales. Only the client
   components (theme, language, education filters, contact form) run in the browser, and they get
   their strings as props.
-- **Styling** uses the Ledger tokens only (`bg-panel`, `text-muted`, `border-rule`, `text-13`), so
-  dark mode is a token swap. The accent hue is `--hue` in `styles.css`.
+- **Styling** uses the Perk tokens only (`bg-bg`, `text-muted`, `border-rule`, `bg-field`,
+  `text-13`), so the light theme is a token swap. The Perk pieces (the line, the tiny ears over a
+  chosen name, a card edge that lights with its ears, a section's lit rule) are classes in
+  `styles.css`.
+- **The mark** (`shared/lib/perk.ts`) is the boot splash's `head_segments()` and `perk_pose()` from
+  `nyuu-labs-splash/tools/build_plymouth_minimal.py`, in the splash's own units, with the same 2 s
+  loop. `PerkMark` draws it in the header, the hero (whose runs grow as boot progress does) and the
+  contact form, whose ears perk at each key and lie back when the form can't be sent.
 
 ## How the page works
 

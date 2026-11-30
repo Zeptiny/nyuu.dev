@@ -35,8 +35,8 @@ export default async function Project({ params }: Params) {
   const t = getDictionary(lang);
   return (
     <div className="min-h-dvh">
-      <SiteHeader language={lang} path={projectPath(id)} t={t} />
-      <main className="mx-auto flex max-w-[1280px] flex-col gap-[72px] px-4 pt-8 pb-16 sm:px-10 sm:pt-10">
+      <SiteHeader language={lang} path={projectPath(id)} current="projects" t={t} />
+      <main className="mx-auto flex max-w-[1120px] flex-col gap-[clamp(96px,11vw,144px)] px-4 pt-8 sm:px-10 sm:pt-10">
         <ProjectPage project={projectById(id)} language={lang} t={t} />
       </main>
       <SiteFooter t={t} />

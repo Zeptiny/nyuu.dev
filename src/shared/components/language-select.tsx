@@ -1,6 +1,5 @@
 "use client";
 
-import { Languages } from "lucide-react";
 import { isLanguage, LANGUAGES, localePath, type Language } from "@/i18n/languages";
 import { LANGUAGE_KEY } from "@/shared/lib/storage-keys";
 import {
@@ -25,7 +24,7 @@ function choose(language: Language, path: string) {
 }
 
 /**
- * The language menu: the current language's code, and every language by its own name. `path` is the
+ * The language menu: the current language's code alone, and every language by its own name. `path` is the
  * page within a language, so a choice stays on it.
  */
 export function LanguageSelect({
@@ -41,9 +40,8 @@ export function LanguageSelect({
     <DropdownMenu>
       <DropdownMenuTrigger
         aria-label={label}
-        className="flex cursor-pointer items-center gap-1.5 border border-rule2 bg-transparent px-2.5 py-[5px] text-12 text-ink"
+        className="inline-flex h-[38px] cursor-pointer items-center rounded-full border-0 bg-transparent px-3 text-13 font-medium tracking-[0.06em] text-faint transition-colors hover:bg-hover hover:text-ink data-[state=open]:text-ink"
       >
-        <Languages aria-hidden className="size-3.5 text-muted" />
         {current.toUpperCase()}
       </DropdownMenuTrigger>
       <DropdownMenuContent className="min-w-44">

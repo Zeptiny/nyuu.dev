@@ -27,7 +27,6 @@
     "body": "Sóc Nyuu, un estudiant de Ciències de la Computació apassionat per aprendre coses noves cada dia. M’encarrego d’allotjament gestionat i munto infraestructura amb Linux, Docker i Kubernetes.",
     "seeServices": "Veure serveis",
     "contact": "Contacta",
-    "personaAlt": "Nyuu, personatge amb orelles de gat i barret negre, aixecant el barret amb una picada d’ullet",
     "now": {
       "label": "Ara",
       "studying": "Estudiant",
@@ -214,14 +213,6 @@
       "monitoring": "Monitoratge i registre",
       "automation": "Automatització"
     },
-    "columns": {
-      "title": "Títol",
-      "category": "Categoria",
-      "duration": "Durada",
-      "year": "Any",
-      "status": "Estat",
-      "certificate": "Certificat"
-    },
     "status": {
       "ongoing": "En curs",
       "completed": "Completat"
@@ -292,7 +283,6 @@
     "discord": "Discord",
     "send": "Envia",
     "open": "Obre",
-    "personaAlt": "Nyuu a la vora del panell de contacte, picant l’ullet i fent el signe de la pau",
     "form": {
       "name": "Nom",
       "email": "Correu electrònic",
@@ -301,6 +291,7 @@
       "message": "Missatge",
       "messagePlaceholder": "El teu missatge aquí…",
       "submit": "Envia el missatge",
+      "prompt": "Escriu un missatge per a nyuu.dev",
       "sent": "El teu missatge s’ha enviat. Et respondré tan aviat com pugui.",
       "errors": {
         "invalid": "Revisa els camps i torna-ho a provar.",

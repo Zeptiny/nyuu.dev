@@ -2,12 +2,13 @@ import type { ProjectStatus } from "@/content/projects";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { Badge, type BadgeTone } from "@/shared/ui/badge";
 
-const STATUS_TONE: Record<ProjectStatus, BadgeTone> = {
-  live: "success",
-  development: "accent",
+/** A live project's dot is steady; one in development breathes. */
+const STATUS: Record<ProjectStatus, { tone: BadgeTone; breathe: boolean }> = {
+  live: { tone: "ink", breathe: false },
+  development: { tone: "accent", breathe: true },
 };
 
-/** Where a project stands, as a word beside a square in its tone. */
+/** Where a project stands, as a word beside a dot. */
 export function StatusBadge({
   status,
   t,
@@ -18,7 +19,7 @@ export function StatusBadge({
   className?: string;
 }) {
   return (
-    <Badge tone={STATUS_TONE[status]} className={className}>
+    <Badge {...STATUS[status]} className={className}>
       {t.projects.status[status]}
     </Badge>
   );

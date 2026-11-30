@@ -17,7 +17,7 @@ export function DropdownMenuContent({
         align={align}
         sideOffset={6}
         className={cn(
-          "z-50 min-w-44 border border-rule2 bg-bg p-1 text-13 text-ink shadow-[0_12px_32px_-12px_rgba(0,0,0,0.35)]",
+          "z-50 min-w-44 rounded-[14px] border-[1.5px] border-rule2 bg-bg p-1.5 text-14 text-ink shadow-[0_16px_40px_-16px_rgba(0,0,0,0.45)]",
           className,
         )}
         {...props}
@@ -37,7 +37,7 @@ export function DropdownMenuRadioItem({
   return (
     <MenuPrimitive.RadioItem
       className={cn(
-        "flex cursor-pointer items-center justify-between gap-4 px-2.5 py-1.5 outline-none select-none data-highlighted:bg-fill",
+        "flex cursor-pointer items-center justify-between gap-4 rounded-[9px] px-3 py-2 outline-none select-none data-highlighted:bg-fill",
         className,
       )}
       {...props}

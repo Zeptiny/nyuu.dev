@@ -27,7 +27,6 @@
     "body": "Sou Nyuu, um estudante de Ciência da Computação apaixonado por aprender coisas novas todos os dias. Cuido de hospedagem gerenciada e monto infraestrutura com Linux, Docker e Kubernetes.",
     "seeServices": "Ver serviços",
     "contact": "Entre em contato",
-    "personaAlt": "Nyuu, personagem de orelhas de gato e chapéu preto, erguendo o chapéu com uma piscadela",
     "now": {
       "label": "Agora",
       "studying": "Estudando",
@@ -214,14 +213,6 @@
       "monitoring": "Monitoramento e logs",
       "automation": "Automação"
     },
-    "columns": {
-      "title": "Título",
-      "category": "Categoria",
-      "duration": "Duração",
-      "year": "Ano",
-      "status": "Situação",
-      "certificate": "Certificado"
-    },
     "status": {
       "ongoing": "Em andamento",
       "completed": "Concluído"
@@ -292,7 +283,6 @@
     "discord": "Discord",
     "send": "Enviar",
     "open": "Abrir",
-    "personaAlt": "Nyuu na borda do painel de contato, piscando e fazendo o sinal de paz",
     "form": {
       "name": "Nome",
       "email": "E-mail",
@@ -301,6 +291,7 @@
       "message": "Mensagem",
       "messagePlaceholder": "Sua mensagem aqui…",
       "submit": "Enviar mensagem",
+      "prompt": "Digite uma mensagem para nyuu.dev",
       "sent": "Sua mensagem foi enviada. Responderei assim que possível.",
       "errors": {
         "invalid": "Confira os campos e tente novamente.",

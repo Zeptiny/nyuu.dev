@@ -1,8 +1,8 @@
 import { cn } from "@/shared/lib/cn";
 
 /**
- * A product's or a model maker's mark: paths on a 24-unit square, filled with the text's color, so
- * it follows the name beside it through light, dark, and a chosen chip's ink.
+ * A brand's mark (content/marks.ts): paths on a 24-unit square, filled with the text's color, so it
+ * follows the link it sits in through light and dark.
  */
 export function Logo({ paths, className }: { paths: readonly string[]; className?: string }) {
   return (

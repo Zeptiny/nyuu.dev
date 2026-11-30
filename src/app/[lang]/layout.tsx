@@ -1,7 +1,9 @@
-import "@fontsource/ibm-plex-mono/400.css";
-import "@fontsource/ibm-plex-mono/500.css";
-import "@fontsource/ibm-plex-sans/400.css";
-import "@fontsource/ibm-plex-sans/500.css";
+import "@fontsource/comfortaa/300.css";
+import "@fontsource/comfortaa/400.css";
+import "@fontsource/comfortaa/500.css";
+import "@fontsource/noto-sans/400.css";
+import "@fontsource/noto-sans/500.css";
+import "@fontsource/noto-sans-mono/400.css";
 import "@/app/styles.css";
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
