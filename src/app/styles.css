@@ -214,11 +214,10 @@
     top: 3px;
     width: 15px;
     height: 5px;
-    translate: -50% 3px;
+    translate: -50% 0;
     opacity: 0;
-    transition:
-      opacity 0.35s,
-      translate 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
+    /* Leaving: the ears fold down first, then fade. */
+    transition: opacity 0.15s 0.2s;
   }
 
   .perk-pick:is([aria-current="true"], [aria-checked="true"], .perk-hover:hover)::after {
@@ -226,10 +225,15 @@
   }
 
   .perk-pick:is([aria-current="true"], [aria-checked="true"], .perk-hover:hover) > .perk-tiny {
-    translate: -50% 0;
     opacity: 1;
+    transition: opacity 0.1s;
   }
 
+  /*
+   * The ears rise out of their base and fold back into it: the drawing stays put and only the head
+   * stretches up from its lowest points, flat (a line) while hidden. Nothing overshoots, so nothing
+   * jumps or settles at the end.
+   */
   .perk-tiny path,
   .perk-edge-ears path {
     fill: none;
@@ -238,6 +242,16 @@
     stroke-linecap: round;
     stroke-linejoin: round;
     vector-effect: non-scaling-stroke;
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    transform: scaleY(0.02);
+    transition: transform 0.22s cubic-bezier(0.4, 0, 1, 1);
+  }
+
+  .perk-pick:is([aria-current="true"], [aria-checked="true"], .perk-hover:hover) > .perk-tiny path,
+  .perk-edge:is(:hover, :focus-within) > .perk-edge-ears path {
+    transform: none;
+    transition: transform 0.45s 0.08s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
 
   /*
@@ -270,11 +284,13 @@
     top: -13.17px;
     width: 40px;
     height: 13px;
-    translate: -50% 5px;
+    translate: -50% 0;
     opacity: 0;
-    transition:
-      opacity 0.35s,
-      translate 0.45s cubic-bezier(0.3, 1.6, 0.5, 1);
+    /*
+     * Flat, the head is the edge itself, so it can come and go at once: it shows as the pointer
+     * arrives and goes once the ears have folded flat again.
+     */
+    transition: opacity 0s 0.25s;
   }
 
   /* As thick as the edge it rises out of. */
@@ -293,8 +309,8 @@
   }
 
   .perk-edge:is(:hover, :focus-within) > .perk-edge-ears {
-    translate: -50% 0;
     opacity: 1;
+    transition: opacity 0s;
   }
 
   /*
