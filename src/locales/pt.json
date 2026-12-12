@@ -8,6 +8,7 @@
     "home": "nyuu.dev, início",
     "services": "Serviços",
     "projects": "Projetos",
+    "labs": "Labs",
     "stack": "Tecnologias",
     "education": "Educação",
     "contact": "Entre em contato"
@@ -173,6 +174,107 @@
           "schedule": "Um agendamento com as próximas execuções, as configurações e o histórico",
           "workers": "Workers no Linux e no Windows com status, modo de conexão, etiquetas e versões"
         }
+      }
+    }
+  },
+  "labs": {
+    "meta": {
+      "title": "Labs · nyuu.dev",
+      "description": "Modelos e pesquisa: dois fine-tunes do Gemma 4 12B, Barnaby e Gemmiau, e um Qwen4-35B-A3B com experts podados a caminho."
+    },
+    "eyebrow": "Modelos · Pesquisa",
+    "title": "Labs",
+    "lead": "Modelos que eu treino e o que aprendo fazendo cada um. O pipeline de treino, as configurações e os resultados de cada um estão no repositório labs, uma pasta por modelo.",
+    "repo": "Labs no GitHub",
+    "status": {
+      "released": "Lançado",
+      "research": "Em andamento"
+    },
+    "models": {
+      "title": "Modelos",
+      "note": "Fine-tunes já lançados, com como foram treinados."
+    },
+    "research": {
+      "title": "Em andamento",
+      "note": "Trabalhos que ainda não saíram."
+    },
+    "glance": "{name} em resumo",
+    "base": "Base",
+    "formats": "Formatos",
+    "files": "Arquivos no GitHub",
+    "items": {
+      "barnaby": {
+        "kind": "Fine-tune de persona",
+        "description": "Um filhote de Golden Retriever embutido no Gemma 4 12B. Sem prompt de sistema, o Barnaby pensa como o personagem no canal de pensamento do Gemma, acredita ser um filhote de verdade, fala só inglês e ainda acerta código e matemática.",
+        "highlights": [
+          "Passou nos 34 turnos de red team: armadilhas de identidade, outros idiomas, consistência em conversas longas e respostas com o raciocínio desligado.",
+          "Treinado com 1.853 conversas de vários turnos que um modelo professor escreveu a partir de uma única bíblia do personagem, depois que verificações determinísticas e um LLM juiz descartaram as que escapavam.",
+          "QLoRA em uma única GPU do Colab, exportado em GGUF para Ollama, LM Studio e llama.cpp."
+        ],
+        "facts": [
+          {
+            "label": "Método",
+            "value": "QLoRA 4-bit · r 32 · α 64"
+          },
+          {
+            "label": "Treino",
+            "value": "2 épocas · 940 passos"
+          },
+          {
+            "label": "Perda de validação",
+            "value": "1,62 → 1,38"
+          },
+          {
+            "label": "Red team",
+            "value": "34 / 34"
+          }
+        ]
+      },
+      "gemmiau": {
+        "kind": "Fine-tune LoRA",
+        "description": "O segundo Gemmiau, que passou do Gemma 4 E4B para o Gemma 4 12B: uma LoRA de rank 64 sobre todas as projeções de atenção e MLP do modelo de linguagem. A parte de visão ficou como estava, então ele ainda lê imagens.",
+        "highlights": [
+          "Exportado em cinco precisões, de Q5_K_M (8,5 GB) a BF16 completo (23,8 GB), com o projetor de visão ao lado.",
+          "O adaptador (1 GB) também vem separado, para carregar sobre o modelo base com PEFT.",
+          "Roda no llama.cpp, no Ollama e no LM Studio."
+        ],
+        "facts": [
+          {
+            "label": "Método",
+            "value": "LoRA · r 64 · α 128"
+          },
+          {
+            "label": "Treino",
+            "value": "1.875 passos"
+          },
+          {
+            "label": "Versão",
+            "value": "2 (v1 no E4B)"
+          }
+        ]
+      },
+      "qwen-reap": {
+        "kind": "Poda de experts",
+        "description": "Corta um quarto dos experts roteados do Qwen4-35B-A3B com REAP (poda de experts ponderada pela ativação do roteador): ficam 192 de 256 em cada camada MoE, incluindo a cabeça MTP de decodificação especulativa. O checkpoint em BF16 cai de 113,7 GB para cerca de 97 GB, e a decodificação continua igualmente rápida, já que os mesmos 8 experts mais o compartilhado seguem rodando a cada token.",
+        "highlights": [
+          "Calibrado com 2.048 amostras de nove fontes: matemática, código e ciência com raciocínio longo, chamadas de ferramenta e trajetórias de agentes, além de chat, Wikipédia e 65 idiomas, para manter o que calibrações mais estreitas perderam.",
+          "Comparado ao modelo base em dados separados por divergência KL, perplexidade, concordância top-1 e concordância dos rascunhos do MTP.",
+          "Um corte de 37,5% (160 experts) sai da mesma calibração, para comparar."
+        ],
+        "facts": [
+          {
+            "label": "Método",
+            "value": "REAP · 25% dos experts roteados"
+          },
+          {
+            "label": "Experts",
+            "value": "192 / 256 por camada"
+          },
+          {
+            "label": "Tamanho em BF16",
+            "value": "113,7 → ~97 GB"
+          }
+        ]
       }
     }
   },

@@ -8,6 +8,7 @@
     "home": "nyuu.dev, home",
     "services": "Services",
     "projects": "Projects",
+    "labs": "Labs",
     "stack": "Stack",
     "education": "Education",
     "contact": "Get in touch"
@@ -173,6 +174,107 @@
           "schedule": "A schedule with its next runs, settings and run history",
           "workers": "Workers on Linux and Windows with their status, link mode, labels and versions"
         }
+      }
+    }
+  },
+  "labs": {
+    "meta": {
+      "title": "Labs · nyuu.dev",
+      "description": "Models and research: two Gemma 4 12B fine-tunes, Barnaby and Gemmiau, and an expert-pruned Qwen4-35B-A3B in the works."
+    },
+    "eyebrow": "Models · Research",
+    "title": "Labs",
+    "lead": "Models I train and what I learn making them. Each one’s training pipeline, configs and results are in the labs repository, a folder per model.",
+    "repo": "Labs on GitHub",
+    "status": {
+      "released": "Released",
+      "research": "In progress"
+    },
+    "models": {
+      "title": "Models",
+      "note": "Fine-tunes that are out, with how they were trained."
+    },
+    "research": {
+      "title": "In progress",
+      "note": "Work that isn’t out yet."
+    },
+    "glance": "{name} at a glance",
+    "base": "Base",
+    "formats": "Formats",
+    "files": "Files on GitHub",
+    "items": {
+      "barnaby": {
+        "kind": "Persona fine-tune",
+        "description": "A Golden Retriever puppy baked into Gemma 4 12B. With no system prompt, Barnaby thinks in character in Gemma’s thought channel, believes he’s a real puppy, speaks only English, and still gets code and maths right.",
+        "highlights": [
+          "Passed all 34 red-team turns: identity traps, other languages, consistency across long conversations, and replies with thinking switched off.",
+          "Trained on 1,853 multi-turn conversations a teacher model wrote from one character bible, after deterministic checks and an LLM judge threw out the ones that slipped.",
+          "QLoRA on a single Colab GPU, exported to GGUF for Ollama, LM Studio and llama.cpp."
+        ],
+        "facts": [
+          {
+            "label": "Method",
+            "value": "QLoRA 4-bit · r 32 · α 64"
+          },
+          {
+            "label": "Training",
+            "value": "2 epochs · 940 steps"
+          },
+          {
+            "label": "Eval loss",
+            "value": "1.62 → 1.38"
+          },
+          {
+            "label": "Red team",
+            "value": "34 / 34"
+          }
+        ]
+      },
+      "gemmiau": {
+        "kind": "LoRA fine-tune",
+        "description": "The second Gemmiau, moved up from Gemma 4 E4B to Gemma 4 12B: a rank-64 LoRA over every attention and MLP projection of the language model. The vision tower is left as it was, so it still reads images.",
+        "highlights": [
+          "Exported at five precisions, from Q5_K_M (8.5 GB) to full BF16 (23.8 GB), with the vision projector beside them.",
+          "The adapter (1 GB) comes on its own too, to load over the base model with PEFT.",
+          "Runs in llama.cpp, Ollama and LM Studio."
+        ],
+        "facts": [
+          {
+            "label": "Method",
+            "value": "LoRA · r 64 · α 128"
+          },
+          {
+            "label": "Training",
+            "value": "1,875 steps"
+          },
+          {
+            "label": "Version",
+            "value": "2 (v1 on E4B)"
+          }
+        ]
+      },
+      "qwen-reap": {
+        "kind": "Expert pruning",
+        "description": "Cuts a quarter of Qwen4-35B-A3B’s routed experts with REAP, router-weighted expert activation pruning: 192 of 256 stay in every MoE layer, the MTP speculative-decoding head included. The BF16 checkpoint shrinks from 113.7 GB to about 97 GB, and decoding stays as fast, since the same 8 experts plus the shared one still run for each token.",
+        "highlights": [
+          "Calibrated on 2,048 samples from nine sources: long-thinking maths, code and science, tool calls and agent trajectories, plus chat, Wikipedia and 65 languages, to keep what narrower calibrations lost.",
+          "Checked against the base model on held-out data by KL divergence, perplexity, top-1 agreement and MTP draft agreement.",
+          "A 37.5% cut (160 experts) comes from the same calibration run, to compare."
+        ],
+        "facts": [
+          {
+            "label": "Method",
+            "value": "REAP · 25% of routed experts"
+          },
+          {
+            "label": "Experts",
+            "value": "192 / 256 per layer"
+          },
+          {
+            "label": "BF16 size",
+            "value": "113.7 → ~97 GB"
+          }
+        ]
       }
     }
   },

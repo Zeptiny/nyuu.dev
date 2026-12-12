@@ -1,7 +1,7 @@
 # nyuu.dev
 
 The personal site: services, projects, the tech stack, education, and a contact form, plus a page
-per project. Every page comes in each language (English at `/`, Portuguese at `/pt`, Catalan at
+per project and a labs page for models and research. Every page comes in each language (English at `/`, Portuguese at `/pt`, Catalan at
 `/ca`), rendered at build time and served from a Cloudflare Worker. It uses the **Ears Perk** design
 of the Nyuu Labs boot splash, login screen and desktop (`nyuu-labs-splash`): pure black (or cream
 paper in the light theme), one cream line that rises into a pair of cat ears, the Comfortaa wordmark,
@@ -22,14 +22,14 @@ OpenNext and runs it in workerd, as production does.
 
 ```text
 src/
-  app/          the [lang] layout, the home page and projects/[project], the contact route,
+  app/          the [lang] layout, the home page, projects/[project] and labs, the contact route,
                 sitemap, robots, the 404, styles.css (the Perk tokens) and the boot script
-  content/      what the page lists: services, projects, stack, education, contact details,
+  content/      what the page lists: services, projects, labs, stack, education, contact details,
                 and the GitHub and Discord marks (Simple Icons)
   locales/      every text, one file per language; en.json is the shape the others must match
   i18n/         the languages, their addresses, each page's metadata, and filling templates
-  features/     the home page's sections, the project page and card (projects/); contact/ and
-                education/ hold the interactive parts
+  features/     the home page's sections, the project page and card (projects/), the labs page
+                (labs/); contact/ and education/ hold the interactive parts
   shared/       ui/ primitives, components/ (the Perk mark and ears among them), lib/ (cn, theme,
                 and perk.ts, the mark's geometry and motion)
 public/         service and project screenshots (one per theme), certificates
@@ -42,6 +42,10 @@ public/         service and project screenshots (one per theme), certificates
   text under `projects.items.{id}` in the locales: the lead, features, how it's built, and a caption
   per screenshot. The screenshots are 1440×900 WebP files in both themes,
   `public/projects/{id}/{shot}-light.webp` and `-dark.webp`; the first one leads the page.
+- **A model on the labs page** (`/labs`) is an entry in `src/content/labs.ts` (its base model, formats,
+  and its folder in [Zeptiny/labs](https://github.com/Zeptiny/labs) under `models/`) and its text
+  under `labs.items.{id}` in the locales: what kind of work it is, a description, highlights, and the
+  facts beside them. An entry with `status: "research"` is listed under In progress, without files.
 - **Text people read** is never written in a component; it comes from the locales. Only the client
   components (theme, language, education filters, contact form) run in the browser, and they get
   their strings as props.

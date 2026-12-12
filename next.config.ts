@@ -11,6 +11,7 @@ const nextConfig: NextConfig = {
     return [
       { source: "/", destination: "/en" },
       { source: "/projects/:project", destination: "/en/projects/:project" },
+      { source: "/labs", destination: "/en/labs" },
     ];
   },
   async redirects() {

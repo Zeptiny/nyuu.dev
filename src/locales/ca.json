@@ -8,6 +8,7 @@
     "home": "nyuu.dev, inici",
     "services": "Serveis",
     "projects": "Projectes",
+    "labs": "Labs",
     "stack": "Tecnologies",
     "education": "Educació",
     "contact": "Contacta"
@@ -173,6 +174,107 @@
           "schedule": "Una programació amb les properes execucions, la configuració i l’historial",
           "workers": "Workers a Linux i Windows amb l’estat, el mode de connexió, les etiquetes i les versions"
         }
+      }
+    }
+  },
+  "labs": {
+    "meta": {
+      "title": "Labs · nyuu.dev",
+      "description": "Models i recerca: dos ajustos fins del Gemma 4 12B, Barnaby i Gemmiau, i un Qwen4-35B-A3B amb experts podats en camí."
+    },
+    "eyebrow": "Models · Recerca",
+    "title": "Labs",
+    "lead": "Models que entreno i el que n’aprenc fent-los. El procés d’entrenament, les configuracions i els resultats de cadascun són al repositori labs, una carpeta per model.",
+    "repo": "Labs a GitHub",
+    "status": {
+      "released": "Publicat",
+      "research": "En curs"
+    },
+    "models": {
+      "title": "Models",
+      "note": "Ajustos fins ja publicats, amb com es van entrenar."
+    },
+    "research": {
+      "title": "En curs",
+      "note": "Feina que encara no ha sortit."
+    },
+    "glance": "{name} d’un cop d’ull",
+    "base": "Base",
+    "formats": "Formats",
+    "files": "Fitxers a GitHub",
+    "items": {
+      "barnaby": {
+        "kind": "Ajust fi de personatge",
+        "description": "Un cadell de golden retriever integrat al Gemma 4 12B. Sense indicació de sistema, en Barnaby pensa com el personatge al canal de pensament del Gemma, creu que és un cadell de debò, només parla anglès i encara encerta el codi i les matemàtiques.",
+        "highlights": [
+          "Ha superat els 34 torns de red team: paranys d’identitat, altres idiomes, coherència en converses llargues i respostes amb el raonament desactivat.",
+          "Entrenat amb 1.853 converses de diversos torns que un model mestre va escriure a partir d’una sola bíblia del personatge, després que unes comprovacions deterministes i un LLM jutge descartessin les que fallaven.",
+          "QLoRA en una sola GPU de Colab, exportat en GGUF per a Ollama, LM Studio i llama.cpp."
+        ],
+        "facts": [
+          {
+            "label": "Mètode",
+            "value": "QLoRA 4-bit · r 32 · α 64"
+          },
+          {
+            "label": "Entrenament",
+            "value": "2 èpoques · 940 passos"
+          },
+          {
+            "label": "Pèrdua de validació",
+            "value": "1,62 → 1,38"
+          },
+          {
+            "label": "Red team",
+            "value": "34 / 34"
+          }
+        ]
+      },
+      "gemmiau": {
+        "kind": "Ajust fi LoRA",
+        "description": "El segon Gemmiau, que ha passat del Gemma 4 E4B al Gemma 4 12B: una LoRA de rang 64 sobre totes les projeccions d’atenció i MLP del model de llenguatge. La part de visió es queda com era, així que encara llegeix imatges.",
+        "highlights": [
+          "Exportat en cinc precisions, de Q5_K_M (8,5 GB) a BF16 complet (23,8 GB), amb el projector de visió al costat.",
+          "L’adaptador (1 GB) també ve a part, per carregar-lo sobre el model base amb PEFT.",
+          "Funciona amb llama.cpp, Ollama i LM Studio."
+        ],
+        "facts": [
+          {
+            "label": "Mètode",
+            "value": "LoRA · r 64 · α 128"
+          },
+          {
+            "label": "Entrenament",
+            "value": "1.875 passos"
+          },
+          {
+            "label": "Versió",
+            "value": "2 (v1 sobre E4B)"
+          }
+        ]
+      },
+      "qwen-reap": {
+        "kind": "Poda d’experts",
+        "description": "Retalla una quarta part dels experts encaminats del Qwen4-35B-A3B amb REAP (poda d’experts ponderada per l’activació de l’encaminador): en queden 192 de 256 a cada capa MoE, inclòs el cap MTP de descodificació especulativa. El checkpoint en BF16 baixa de 113,7 GB a uns 97 GB, i la descodificació continua igual de ràpida, perquè els mateixos 8 experts més el compartit continuen actius per a cada token.",
+        "highlights": [
+          "Calibrat amb 2.048 mostres de nou fonts: matemàtiques, codi i ciència amb raonament llarg, crides a eines i trajectòries d’agents, a més de xat, Viquipèdia i 65 idiomes, per conservar el que calibratges més estrets van perdre.",
+          "Comparat amb el model base en dades reservades per divergència KL, perplexitat, coincidència top-1 i coincidència dels esborranys de l’MTP.",
+          "Un retall del 37,5 % (160 experts) surt del mateix calibratge, per comparar."
+        ],
+        "facts": [
+          {
+            "label": "Mètode",
+            "value": "REAP · 25 % dels experts encaminats"
+          },
+          {
+            "label": "Experts",
+            "value": "192 / 256 per capa"
+          },
+          {
+            "label": "Mida en BF16",
+            "value": "113,7 → ~97 GB"
+          }
+        ]
       }
     }
   },
