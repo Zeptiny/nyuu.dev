@@ -3,6 +3,7 @@ import { DISCORD, EMAIL, GITHUB, SITE_URL } from "@/content/site";
 import { Contact } from "@/features/contact/contact";
 import { EducationSection } from "@/features/education/education";
 import { Hero } from "@/features/home/hero";
+import { Labs } from "@/features/home/labs";
 import { Projects } from "@/features/home/projects";
 import { Services } from "@/features/home/services";
 import { Stack } from "@/features/home/stack";
@@ -32,6 +33,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
         <Hero t={t} />
         <Services t={t} />
         <Projects language={lang} t={t} />
+        <Labs language={lang} t={t} />
         <Stack t={t} />
         <EducationSection language={lang} t={t} />
         <Contact language={lang} t={t} />

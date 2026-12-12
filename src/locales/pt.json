@@ -197,6 +197,10 @@
       "title": "Em andamento",
       "note": "Trabalhos que ainda não saíram."
     },
+    "section": {
+      "note": "Modelos que eu treino e pesquisas em andamento",
+      "more": "Ir para o Labs"
+    },
     "glance": "{name} em resumo",
     "base": "Base",
     "formats": "Formatos",
@@ -204,6 +208,7 @@
     "items": {
       "barnaby": {
         "kind": "Fine-tune de persona",
+        "summary": "Um filhote de Golden Retriever embutido no Gemma 4 12B: sem prompt de sistema, pensa como o personagem e ainda acerta código e matemática.",
         "description": "Um filhote de Golden Retriever embutido no Gemma 4 12B. Sem prompt de sistema, o Barnaby pensa como o personagem no canal de pensamento do Gemma, acredita ser um filhote de verdade, fala só inglês e ainda acerta código e matemática.",
         "highlights": [
           "Passou nos 34 turnos de red team: armadilhas de identidade, outros idiomas, consistência em conversas longas e respostas com o raciocínio desligado.",
@@ -231,6 +236,7 @@
       },
       "gemmiau": {
         "kind": "Fine-tune LoRA",
+        "summary": "O segundo Gemmiau, uma LoRA de rank 64 sobre o Gemma 4 12B que mantém a visão, em GGUF de Q5_K_M a BF16.",
         "description": "O segundo Gemmiau, que passou do Gemma 4 E4B para o Gemma 4 12B: uma LoRA de rank 64 sobre todas as projeções de atenção e MLP do modelo de linguagem. A parte de visão ficou como estava, então ele ainda lê imagens.",
         "highlights": [
           "Exportado em cinco precisões, de Q5_K_M (8,5 GB) a BF16 completo (23,8 GB), com o projetor de visão ao lado.",
@@ -254,6 +260,7 @@
       },
       "qwen-reap": {
         "kind": "Poda de experts",
+        "summary": "Poda de um quarto dos experts roteados do Qwen4-35B-A3B com REAP, para um checkpoint menor que decodifica igualmente rápido.",
         "description": "Corta um quarto dos experts roteados do Qwen4-35B-A3B com REAP (poda de experts ponderada pela ativação do roteador): ficam 192 de 256 em cada camada MoE, incluindo a cabeça MTP de decodificação especulativa. O checkpoint em BF16 cai de 113,7 GB para cerca de 97 GB, e a decodificação continua igualmente rápida, já que os mesmos 8 experts mais o compartilhado seguem rodando a cada token.",
         "highlights": [
           "Calibrado com 2.048 amostras de nove fontes: matemática, código e ciência com raciocínio longo, chamadas de ferramenta e trajetórias de agentes, além de chat, Wikipédia e 65 idiomas, para manter o que calibrações mais estreitas perderam.",

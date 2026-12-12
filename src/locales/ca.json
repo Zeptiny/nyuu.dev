@@ -197,6 +197,10 @@
       "title": "En curs",
       "note": "Feina que encara no ha sortit."
     },
+    "section": {
+      "note": "Models que entreno i recerca en curs",
+      "more": "Anar a Labs"
+    },
     "glance": "{name} d’un cop d’ull",
     "base": "Base",
     "formats": "Formats",
@@ -204,6 +208,7 @@
     "items": {
       "barnaby": {
         "kind": "Ajust fi de personatge",
+        "summary": "Un cadell de golden retriever integrat al Gemma 4 12B: sense indicació de sistema, pensa com el personatge i encara encerta el codi i les matemàtiques.",
         "description": "Un cadell de golden retriever integrat al Gemma 4 12B. Sense indicació de sistema, en Barnaby pensa com el personatge al canal de pensament del Gemma, creu que és un cadell de debò, només parla anglès i encara encerta el codi i les matemàtiques.",
         "highlights": [
           "Ha superat els 34 torns de red team: paranys d’identitat, altres idiomes, coherència en converses llargues i respostes amb el raonament desactivat.",
@@ -231,6 +236,7 @@
       },
       "gemmiau": {
         "kind": "Ajust fi LoRA",
+        "summary": "El segon Gemmiau, una LoRA de rang 64 sobre el Gemma 4 12B que conserva la visió, en GGUF de Q5_K_M a BF16.",
         "description": "El segon Gemmiau, que ha passat del Gemma 4 E4B al Gemma 4 12B: una LoRA de rang 64 sobre totes les projeccions d’atenció i MLP del model de llenguatge. La part de visió es queda com era, així que encara llegeix imatges.",
         "highlights": [
           "Exportat en cinc precisions, de Q5_K_M (8,5 GB) a BF16 complet (23,8 GB), amb el projector de visió al costat.",
@@ -254,6 +260,7 @@
       },
       "qwen-reap": {
         "kind": "Poda d’experts",
+        "summary": "Poda d’una quarta part dels experts encaminats del Qwen4-35B-A3B amb REAP, per a un checkpoint més petit que descodifica igual de ràpid.",
         "description": "Retalla una quarta part dels experts encaminats del Qwen4-35B-A3B amb REAP (poda d’experts ponderada per l’activació de l’encaminador): en queden 192 de 256 a cada capa MoE, inclòs el cap MTP de descodificació especulativa. El checkpoint en BF16 baixa de 113,7 GB a uns 97 GB, i la descodificació continua igual de ràpida, perquè els mateixos 8 experts més el compartit continuen actius per a cada token.",
         "highlights": [
           "Calibrat amb 2.048 mostres de nou fonts: matemàtiques, codi i ciència amb raonament llarg, crides a eines i trajectòries d’agents, a més de xat, Viquipèdia i 65 idiomes, per conservar el que calibratges més estrets van perdre.",

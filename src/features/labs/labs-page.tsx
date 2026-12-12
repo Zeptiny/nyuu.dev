@@ -1,18 +1,12 @@
 import { ArrowUpRight } from "lucide-react";
-import { type Lab, LABS, type LabStatus } from "@/content/labs";
+import { type Lab, LABS } from "@/content/labs";
 import { type Dictionary, fill } from "@/i18n/dictionaries";
 import { Wordmark } from "@/shared/components/brand";
 import { EdgeEars } from "@/shared/components/ears";
 import { ExternalLink } from "@/shared/components/external-link";
 import { DotList, Eyebrow, KeyValues, PageSection } from "@/shared/components/page";
-import { Badge, type BadgeTone } from "@/shared/ui/badge";
 import { Button } from "@/shared/ui/button";
-
-/** A released model's dot is steady; one under way breathes, as a project in development does. */
-const STATUS: Record<LabStatus, { tone: BadgeTone; breathe: boolean }> = {
-  released: { tone: "ink", breathe: false },
-  research: { tone: "accent", breathe: true },
-};
+import { LabStatusBadge } from "@/features/labs/lab-status";
 
 /** The labs page: what it is, the models that are out, and the work under way. */
 export function LabsPage({ t }: { t: Dictionary }) {
@@ -74,9 +68,7 @@ function LabEntry({ lab, t }: { lab: Lab; t: Dictionary }) {
           <h3 id={titleId} className="m-0 font-display text-28 font-normal tracking-[0.02em]">
             {lab.name}
           </h3>
-          <Badge {...STATUS[lab.status]} className="font-mono text-12 text-muted">
-            {t.labs.status[lab.status]}
-          </Badge>
+          <LabStatusBadge status={lab.status} t={t} className="font-mono text-12 text-muted" />
         </div>
         <p className="m-0 max-w-[64ch] text-15 leading-[1.65] text-pretty text-muted">
           {text.description}

@@ -197,6 +197,10 @@
       "title": "In progress",
       "note": "Work that isn’t out yet."
     },
+    "section": {
+      "note": "Models I train, and research under way",
+      "more": "Go to Labs"
+    },
     "glance": "{name} at a glance",
     "base": "Base",
     "formats": "Formats",
@@ -204,6 +208,7 @@
     "items": {
       "barnaby": {
         "kind": "Persona fine-tune",
+        "summary": "A Golden Retriever puppy baked into Gemma 4 12B: no system prompt, thinks in character, and still gets code and maths right.",
         "description": "A Golden Retriever puppy baked into Gemma 4 12B. With no system prompt, Barnaby thinks in character in Gemma’s thought channel, believes he’s a real puppy, speaks only English, and still gets code and maths right.",
         "highlights": [
           "Passed all 34 red-team turns: identity traps, other languages, consistency across long conversations, and replies with thinking switched off.",
@@ -231,6 +236,7 @@
       },
       "gemmiau": {
         "kind": "LoRA fine-tune",
+        "summary": "The second Gemmiau, a rank-64 LoRA on Gemma 4 12B that keeps its vision, in GGUF from Q5_K_M to BF16.",
         "description": "The second Gemmiau, moved up from Gemma 4 E4B to Gemma 4 12B: a rank-64 LoRA over every attention and MLP projection of the language model. The vision tower is left as it was, so it still reads images.",
         "highlights": [
           "Exported at five precisions, from Q5_K_M (8.5 GB) to full BF16 (23.8 GB), with the vision projector beside them.",
@@ -254,6 +260,7 @@
       },
       "qwen-reap": {
         "kind": "Expert pruning",
+        "summary": "Pruning a quarter of Qwen4-35B-A3B’s routed experts with REAP, for a smaller checkpoint that decodes just as fast.",
         "description": "Cuts a quarter of Qwen4-35B-A3B’s routed experts with REAP, router-weighted expert activation pruning: 192 of 256 stay in every MoE layer, the MTP speculative-decoding head included. The BF16 checkpoint shrinks from 113.7 GB to about 97 GB, and decoding stays as fast, since the same 8 experts plus the shared one still run for each token.",
         "highlights": [
           "Calibrated on 2,048 samples from nine sources: long-thinking maths, code and science, tool calls and agent trajectories, plus chat, Wikipedia and 65 languages, to keep what narrower calibrations lost.",

@@ -1,4 +1,3 @@
-import { LABS_PATH } from "@/content/labs";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { localePath, type Language } from "@/i18n/languages";
 import { BootLine } from "@/shared/components/boot-line";
@@ -10,8 +9,7 @@ import { NavLinks } from "@/features/layout/nav-links";
 
 /**
  * The wordmark home under the Perk mark, the home page's sections, and the language and theme, over
- * the line that lights as the page scrolls, with the labs page among the sections. Below lg they take
- * a row of their own.
+ * the line that lights as the page scrolls. Below lg the sections take a row of their own.
  * `path` is the page within a language ("" for the home page); the language menu stays on it.
  * `current` is the section a page belongs to, when it isn't the home page.
  */
@@ -29,16 +27,14 @@ export function SiteHeader({
   // The home page's address before each anchor, so the links work from a project's page too; on
   // the home page itself they only scroll.
   const home = localePath(language);
-  const anchor = (id: string, label: string) => ({ id, label, href: `${home}#${id}` });
-  // Labs is a page of its own; the rest are sections of the home page.
   const sections = [
-    anchor("services", t.nav.services),
-    anchor("projects", t.nav.projects),
-    { id: "labs", label: t.nav.labs, href: localePath(language, LABS_PATH) },
-    anchor("stack", t.nav.stack),
-    anchor("education", t.nav.education),
-    anchor("contact", t.nav.contact),
-  ];
+    { id: "services", label: t.nav.services },
+    { id: "projects", label: t.nav.projects },
+    { id: "labs", label: t.nav.labs },
+    { id: "stack", label: t.nav.stack },
+    { id: "education", label: t.nav.education },
+    { id: "contact", label: t.nav.contact },
+  ].map((section) => ({ ...section, href: `${home}#${section.id}` }));
   return (
     <header className="sticky top-0 z-30 bg-bg transition-colors duration-900">
       <div className="mx-auto flex max-w-[1120px] flex-wrap items-center gap-x-8 px-4 pt-2 sm:px-10">
