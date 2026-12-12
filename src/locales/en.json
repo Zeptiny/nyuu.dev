@@ -184,8 +184,7 @@
     },
     "eyebrow": "Models · Research",
     "title": "Labs",
-    "lead": "Models I train and what I learn making them. Each one’s training pipeline, configs and results are in the labs repository, a folder per model.",
-    "repo": "Labs on GitHub",
+    "lead": "Models I train and what I learn making them. Each one’s weights, and the files it was trained and checked with, are on Google Drive.",
     "status": {
       "released": "Released",
       "research": "In progress"
@@ -201,7 +200,7 @@
     "glance": "{name} at a glance",
     "base": "Base",
     "formats": "Formats",
-    "files": "Files on GitHub",
+    "files": "Files on Google Drive",
     "items": {
       "barnaby": {
         "kind": "Persona fine-tune",

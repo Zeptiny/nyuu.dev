@@ -1,5 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
-import { type Lab, LABS, LABS_REPO, type LabStatus } from "@/content/labs";
+import { type Lab, LABS, type LabStatus } from "@/content/labs";
 import { type Dictionary, fill } from "@/i18n/dictionaries";
 import { Wordmark } from "@/shared/components/brand";
 import { EdgeEars } from "@/shared/components/ears";
@@ -14,7 +14,7 @@ const STATUS: Record<LabStatus, { tone: BadgeTone; breathe: boolean }> = {
   research: { tone: "accent", breathe: true },
 };
 
-/** The labs page: what it is and the repository, the models that are out, and the work under way. */
+/** The labs page: what it is, the models that are out, and the work under way. */
 export function LabsPage({ t }: { t: Dictionary }) {
   const released = LABS.filter((lab) => lab.status === "released");
   const underWay = LABS.filter((lab) => lab.status !== "released");
@@ -31,14 +31,6 @@ export function LabsPage({ t }: { t: Dictionary }) {
         <p className="m-0 max-w-[620px] text-17 leading-[1.6] text-pretty text-muted">
           {t.labs.lead}
         </p>
-        <div className="flex flex-wrap gap-3 pt-2">
-          <Button asChild variant="primary" size="xl">
-            <a href={LABS_REPO} target="_blank" rel="noopener noreferrer">
-              {t.labs.repo}
-              <ArrowUpRight aria-hidden />
-            </a>
-          </Button>
-        </div>
       </section>
 
       <PageSection id="models" title={t.labs.models.title} note={t.labs.models.note}>
@@ -64,7 +56,7 @@ export function LabsPage({ t }: { t: Dictionary }) {
 
 /**
  * One model under a hairline that lights, with its ears, under the pointer: what it is and what
- * stands out on the left, the facts beside them, and its folder in the labs repository.
+ * stands out on the left, the facts beside them, and its files on Google Drive.
  */
 function LabEntry({ lab, t }: { lab: Lab; t: Dictionary }) {
   const text = t.labs.items[lab.id];
@@ -99,10 +91,10 @@ function LabEntry({ lab, t }: { lab: Lab; t: Dictionary }) {
             </li>
           ))}
         </ul>
-        {lab.source && (
+        {lab.files && (
           <div className="flex flex-wrap gap-2 pt-2">
             <Button asChild size="sm">
-              <a href={lab.source} target="_blank" rel="noopener noreferrer">
+              <a href={lab.files} target="_blank" rel="noopener noreferrer">
                 {t.labs.files}
                 <ArrowUpRight aria-hidden />
               </a>

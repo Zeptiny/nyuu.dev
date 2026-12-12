@@ -184,8 +184,7 @@
     },
     "eyebrow": "Modelos · Pesquisa",
     "title": "Labs",
-    "lead": "Modelos que eu treino e o que aprendo fazendo cada um. O pipeline de treino, as configurações e os resultados de cada um estão no repositório labs, uma pasta por modelo.",
-    "repo": "Labs no GitHub",
+    "lead": "Modelos que eu treino e o que aprendo fazendo cada um. Os pesos de cada um, e os arquivos com que foi treinado e testado, estão no Google Drive.",
     "status": {
       "released": "Lançado",
       "research": "Em andamento"
@@ -201,7 +200,7 @@
     "glance": "{name} em resumo",
     "base": "Base",
     "formats": "Formatos",
-    "files": "Arquivos no GitHub",
+    "files": "Arquivos no Google Drive",
     "items": {
       "barnaby": {
         "kind": "Fine-tune de persona",

@@ -43,9 +43,9 @@ public/         service and project screenshots (one per theme), certificates
   per screenshot. The screenshots are 1440×900 WebP files in both themes,
   `public/projects/{id}/{shot}-light.webp` and `-dark.webp`; the first one leads the page.
 - **A model on the labs page** (`/labs`) is an entry in `src/content/labs.ts` (its base model, formats,
-  and its folder in [Zeptiny/labs](https://github.com/Zeptiny/labs) under `models/`) and its text
-  under `labs.items.{id}` in the locales: what kind of work it is, a description, highlights, and the
-  facts beside them. An entry with `status: "research"` is listed under In progress, without files.
+  and its Google Drive folder, which has to be shared with anyone who has the link) and its text under
+  `labs.items.{id}` in the locales: what kind of work it is, a description, highlights, and the facts
+  beside them. An entry with `status: "research"` is listed under In progress, without files.
 - **Text people read** is never written in a component; it comes from the locales. Only the client
   components (theme, language, education filters, contact form) run in the browser, and they get
   their strings as props.

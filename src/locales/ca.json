@@ -184,8 +184,7 @@
     },
     "eyebrow": "Models · Recerca",
     "title": "Labs",
-    "lead": "Models que entreno i el que n’aprenc fent-los. El procés d’entrenament, les configuracions i els resultats de cadascun són al repositori labs, una carpeta per model.",
-    "repo": "Labs a GitHub",
+    "lead": "Models que entreno i el que n’aprenc fent-los. Els pesos de cadascun, i els fitxers amb què es va entrenar i provar, són a Google Drive.",
     "status": {
       "released": "Publicat",
       "research": "En curs"
@@ -201,7 +200,7 @@
     "glance": "{name} d’un cop d’ull",
     "base": "Base",
     "formats": "Formats",
-    "files": "Fitxers a GitHub",
+    "files": "Fitxers a Google Drive",
     "items": {
       "barnaby": {
         "kind": "Ajust fi de personatge",
